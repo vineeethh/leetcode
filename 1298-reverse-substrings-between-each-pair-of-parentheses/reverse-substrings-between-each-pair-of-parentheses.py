@@ -1,14 +1,24 @@
-class Solution:
+class Solution(object):
     def reverseParentheses(self, s):
-        open_parentheses_indices = deque()
-        result = []
+        current = ""
+        stack = []
+        n = len(s)
 
-        for current_char in s:
-            if current_char == "(":
-                open_parentheses_indices.append(len(result))
-            elif current_char == ")":
-                start = open_parentheses_indices.pop()
-                result[start:] = result[start:][::-1]
+        for ch in s:
+            if ch =='(':
+                stack.append(current)
+                current = ""
+
+            elif ch==')':
+                current = self.reverse(current)
+                temp = stack.pop()
+                current = temp + current
             else:
-                result.append(current_char)
-        return "".join(result)
+                current+=ch
+        return current
+    def reverse(self, stri):
+        result = ""
+
+        for i in range(len(stri) - 1, -1, -1):
+            result += stri[i]
+        return result
