@@ -1,0 +1,20 @@
+class Solution(object):
+    def checkValidString(self, s):
+        open_stack = [] 
+        star_stack =[]
+        for i, char in enumerate(s):
+            if char == '(':
+                open_stack.append(i)
+            elif char == '*':
+                star_stack.append(i)
+            elif char == ')':
+                if open_stack:
+                    open_stack.pop()
+                elif star_stack:
+                    star_stack.pop()
+                else:
+                    return False 
+        while open_stack and star_stack:
+            if open_stack.pop()>star_stack.pop():
+                return False  
+        return len(open_stack)==0
